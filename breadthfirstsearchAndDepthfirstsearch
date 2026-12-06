@@ -1,0 +1,38 @@
+from collections import defaultdict, deque
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'],
+    'E': ['B', 'F'],
+    'F': ['C', 'E']
+}
+# BREADTH FIRST SEARCH (BFS)
+def bfs(graph, start):
+    visited = set()
+    queue = deque([start])
+    visited.add(start)
+    order = []
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+        for neighbour in graph[node]:
+            if neighbour not in visited:
+                visited.add(neighbour)
+                queue.append(neighbour) 
+    return order
+# DEPTH FIRST SEARCH (DFS)
+def dfs(graph, node, visited=None, order=None):
+    if visited is None:
+        visited = set()
+    if order is None:
+        order = []       
+    visited.add(node)
+    order.append(node)    
+    for neighbour in graph[node]:
+        if neighbour not in visited:
+            dfs(graph, neighbour, visited, order)            
+    return order
+if __name__ == "__main__":  
+    print("a. BFS Traversal starting from A:", "->".join(bfs(graph, 'A')))
+    print("b. DFS Traversal starting from A:", "->".join(dfs(graph, 'A')))
